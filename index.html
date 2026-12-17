@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Психолог · анонимно и онлайн</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fbf9f2;
+    --green: #527758;
+    --green-dark: #3d5c42;
+    --pink: #f1d5df;
+    --pink-soft: #f7e6ec;
+    --ink: #1b1b1b;
+    --muted: #5a5a54;
+    --danger: #a33a3a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  a { color: var(--green-dark); }
+  .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(251,249,242,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(82,119,88,0.15);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .logo { font-weight: 900; font-size: 19px; color: var(--green-dark); }
+  .nav-links { display: flex; gap: 20px; font-size: 14px; font-weight: 700; }
+  .nav-links a { text-decoration: none; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  @media (max-width: 760px) { .nav-links { display: none; } }
+
+  .hero { padding: 64px 0 72px; position: relative; overflow: hidden; }
+  .hero-top-label { text-align: center; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--green-dark); margin-bottom: 24px; }
+  .hero-pills { display: flex; justify-content: center; gap: 12px; margin-bottom: 28px; }
+  .pill { padding: 8px 22px; border-radius: 999px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; text-decoration: none; }
+  .pill-green { background: var(--green); color: #fff; }
+  .pill-pink { background: var(--pink); color: var(--green-dark); }
+
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.05; font-weight: 900; text-align: center; margin: 0 auto 18px; max-width: 820px; letter-spacing: -1px; }
+  .hero p.lead { text-align: center; font-size: 18px; color: var(--muted); max-width: 580px; margin: 0 auto 28px; font-weight: 600; }
+  .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 999px; background: var(--green); color: #fff; text-decoration: none; font-weight: 800; border: none; cursor: pointer; font-size: 15px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .btn:hover { background: var(--green-dark); }
+  .btn-pink { background: var(--pink); color: var(--green-dark); }
+  .btn-pink:hover { background: #e8c2d0; }
+
+  .hero-art { margin-top: 36px; display: flex; justify-content: center; }
+  .hero-art svg { width: 100%; max-width: 820px; height: auto; }
+
+  section { padding: 64px 0; position: relative; }
+  .section-title { font-size: clamp(38px, 7vw, 74px); font-weight: 900; line-height: 0.95; letter-spacing: -2px; margin: 0 0 34px; text-transform: uppercase; }
+  .section-title.center { text-align: center; }
+
+  .grid-services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 820px) { .grid-services { grid-template-columns: 1fr; } }
+
+  .svc-card { border-radius: 22px; padding: 24px 20px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 380px; justify-content: space-between; transition: transform 0.2s; }
+  .svc-card:hover { transform: translateY(-4px); }
+  .svc-green { background: var(--green); color: #fff; }
+  .svc-pink { background: var(--pink); color: var(--green-dark); }
+  .svc-card h3 { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin: 0 0 14px; line-height: 1.25; }
+  .svc-art { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; margin: 8px 0 18px; }
+  .svc-art svg { width: 180px; height: auto; }
+  .svc-card p { font-size: 13.5px; line-height: 1.45; margin: 0 0 18px; }
+  .svc-btn { display: inline-block; padding: 10px 24px; border-radius: 999px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; text-decoration: none; }
+  .svc-green .svc-btn { background: var(--pink); color: var(--green-dark); }
+  .svc-pink .svc-btn { background: var(--green); color: #fff; }
+
+  .note-center { text-align: center; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; max-width: 520px; margin: 28px auto 0; }
+
+  .mission-wrap { position: relative; overflow: hidden; padding: 76px 0; }
+  .mission-blob { position: absolute; left: -120px; top: 20px; width: 620px; height: 440px; background: var(--pink); z-index: 0; border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%; transform: rotate(-4deg); }
+  @media (max-width: 820px) { .mission-blob { width: 420px; height: 360px; left: -160px; } }
+
+  .mission-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center; }
+  @media (max-width: 820px) { .mission-grid { grid-template-columns: 1fr; } }
+  .mission-title { font-family: 'Caveat', cursive; font-size: clamp(54px, 9vw, 96px); color: var(--green); line-height: 0.9; margin: 0 0 18px; font-weight: 700; }
+  .mission-text { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.6; max-width: 420px; }
+  .mission-illustration { display: flex; justify-content: center; }
+
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 820px) { .why-grid { grid-template-columns: 1fr; } }
+  .why-card { border-radius: 24px; padding: 26px 24px; display: flex; gap: 18px; align-items: center; }
+  .why-green { background: var(--green); color: #fff; }
+  .why-pink { background: var(--pink); color: var(--green-dark); }
+  .why-card h3 { font-size: 15px; font-weight: 800; text-transform: uppercase; margin: 0 0 8px; }
+  .why-card p { font-size: 13.5px; margin: 0; }
+  .why-art { flex: 0 0 110px; display: flex; justify-content: center; }
+  .why-art svg { width: 100px; height: auto; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+  .step-card { background: #fff; border: 2px solid var(--green); border-radius: 20px; padding: 20px; text-align: center; }
+  .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--pink); color: var(--green-dark); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; margin: 0 auto 12px; }
+  .step-card h3 { font-size: 14px; font-weight: 800; text-transform: uppercase; margin: 0 0 6px; }
+  .step-card p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  .prices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 720px) { .prices-grid { grid-template-columns: 1fr; } }
+  .price-box { background: #fff; border: 2px solid var(--green); border-radius: 24px; padding: 28px; text-align: center; }
+  .price-box.pink-border { border-color: #d9a9bc; }
+  .price-box h3 { font-size: 15px; font-weight: 800; text-transform: uppercase; margin: 0 0 10px; color: var(--green-dark); }
+  .price-val { font-size: 40px; font-weight: 900; margin: 6px 0; }
+  .price-box p { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+
+  details { background: #fff; border: 2px solid var(--green); border-radius: 20px; padding: 16px 22px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 800; font-size: 15px; }
+  details p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+
+  .crisis { background: #fdf0f0; border-top: 3px solid var(--danger); border-bottom: 3px solid var(--danger); }
+  .crisis h2 { color: var(--danger); }
+  .crisis-box { background: #fff; border: 2px solid var(--danger); border-radius: 22px; padding: 24px; }
+  .crisis-box ul { margin: 12px 0 0; padding-left: 20px; }
+  .crisis-box li { margin-bottom: 6px; font-weight: 700; }
+
+  .legal-links { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }
+  .legal-links a { font-size: 14px; font-weight: 700; color: var(--muted); }
+  footer { padding: 30px 0; font-size: 12.5px; color: var(--muted); border-top: 1px solid rgba(82,119,88,0.2); }
+
+  .chat-toggle { position: fixed; right: 22px; bottom: 22px; z-index: 100; width: 62px; height: 62px; border-radius: 50%; background: var(--green); color: #fff; border: 3px solid var(--pink); font-size: 24px; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+  .chat-panel { position: fixed; right: 22px; bottom: 96px; z-index: 100; width: 340px; max-width: calc(100vw - 44px); height: 460px; background: #fff; border: 2px solid var(--green); border-radius: 22px; box-shadow: 0 16px 40px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; }
+  .chat-panel.open { display: flex; }
+  .chat-header { padding: 14px 18px; background: var(--green); color: #fff; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .chat-body { flex: 1; padding: 14px; overflow-y: auto; background: #fbf9f2; }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: 16px; margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+  .msg.bot { background: var(--pink-soft); color: var(--ink); border: 1px solid #e5c8d3; }
+  .msg.user { background: var(--green); color: #fff; margin-left: auto; }
+  .chat-input { display: flex; gap: 8px; padding: 10px; border-top: 1px solid rgba(82,119,88,0.2); }
+  .chat-input input { flex: 1; border: 2px solid rgba(82,119,88,0.25); border-radius: 999px; padding: 10px 14px; font-size: 14px; outline: none; font-family: inherit; }
+  .chat-input button { border: none; background: var(--green); color: #fff; border-radius: 999px; padding: 0 16px; cursor: pointer; font-weight: 800; }
+  .chat-disclaimer { font-size: 11px; color: var(--muted); padding: 8px 14px; border-top: 1px solid rgba(82,119,88,0.15); background: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Психолог · онлайн</div>
+    <nav class="nav-links">
+      <a href="#about">Обо мне</a>
+      <a href="#topics">Запросы</a>
+      <a href="#how">Как это работает</a>
+      <a href="#prices">Цены</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top-label">бережно · анонимно · онлайн</div>
+      <div class="hero-pills">
+        <a href="#topics" class="pill pill-green">Запросы</a>
+        <a href="#chat" class="pill pill-pink" onclick="openChat(); return false;">Консультация</a>
+      </div>
+      <h1>Пространство, где можно разобраться в себе</h1>
+      <p class="lead">Онлайн-консультирование для взрослых 18–30 лет. Начать можно с анонимного сообщения — без имени и телефона.</p>
+      <div class="hero-cta">
+        <a href="#chat" class="btn" onclick="openChat(); return false;">Начать анонимный разговор</a>
+        <a href="#how" class="btn btn-pink">Как это работает</a>
+      </div>
+
+      <!-- Иллюстрация в стиле референса: вытянутые полосатые фигуры, растения, цветы -->
+      <div class="hero-art">
+        <svg viewBox="0 0 800 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- трава и растения -->
+          <g stroke="#527758" stroke-width="3" stroke-linecap="round">
+            <path d="M30 230 C 28 200, 40 185, 44 170"/><path d="M44 200 C 60 185, 64 170, 66 160"/>
+            <path d="M120 230 C 118 205, 128 190, 132 175"/><path d="M132 205 C 148 190, 152 178, 154 168"/>
+            <path d="M680 230 C 682 205, 672 190, 668 175"/><path d="M670 205 C 654 190, 650 178, 648 168"/>
+            <path d="M760 230 C 762 200, 752 185, 748 170"/><path d="M752 205 C 736 190, 732 178, 730 168"/>
+          </g>
+
+          <!-- фигура 1: вытянутая, полосатая, с цветком -->
+          <path d="M150 230 C 148 180, 156 140, 170 110 L 200 110 C 214 140, 222 180, 220 230Z" fill="#527758"/>
+          <g stroke="#fbf9f2" stroke-width="2">
+            <path d="M158 220 C 160 180, 168 145, 178 118"/>
+            <path d="M170 220 C 172 180, 180 145, 188 118"/>
+            <path d="M182 220 C 184 180, 190 145, 196 118"/>
+            <path d="M194 220 C 196 180, 200 145, 204 118"/>
+            <path d="M206 220 C 208 180, 210 145, 212 118"/>
+          </g>
+          <circle cx="185" cy="96" r="18" fill="#f1d5df"/>
+          <circle cx="185" cy="92" r="8" fill="#527758"/>
+          <path d="M170 120 C 178 130, 192 130, 200 120" stroke="#fbf9f2" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- фигура 2: в розовом, с цветами на груди -->
+          <path d="M320 230 C 318 175, 328 130, 345 100 L 385 100 C 402 130, 412 175, 410 230Z" fill="#f1d5df"/>
+          <g fill="#527758" opacity="0.75">
+            <circle cx="350" cy="140" r="6"/><circle cx="370" cy="155" r="5"/><circle cx="358" cy="170" r="6"/>
+            <circle cx="382" cy="135" r="4"/><circle cx="345" cy="160" r="4"/><circle cx="375" cy="175" r="5"/>
+          </g>
+          <circle cx="365" cy="88" r="20" fill="#fbf9f2" stroke="#527758" stroke-width="3"/>
+          <circle cx="365" cy="84" r="9" fill="#527758"/>
+          <path d="M340 120 C 350 130, 360 130, 370 120" stroke="#527758" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- фигура 3: высокая, зелёная, с поднятой рукой -->
+          <path d="M520 230 C 518 170, 528 120, 545 90 L 585 90 C 602 120, 612 170, 610 230Z" fill="#527758"/>
+          <g stroke="#fbf9f2" stroke-width="2">
+            <path d="M530 220 C 532 175, 540 130, 552 100"/>
+            <path d="M545 220 C 547 175, 555 130, 564 100"/>
+            <path d="M560 220 C 562 175, 568 130, 575 100"/>
+            <path d="M575 220 C 577 175, 582 130, 588 100"/>
+            <path d="M590 220 C 592 175, 596 130, 600 100"/>
+          </g>
+          <circle cx="565" cy="78" r="19" fill="#f1d5df"/>
+          <circle cx="565" cy="74" r="8" fill="#527758"/>
+          <path d="M545 110 C 555 120, 575 120, 585 110" stroke="#fbf9f2" stroke-width="3" stroke-linecap="round"/>
+          <!-- поднятая рука с «плодом» -->
+          <path d="M600 150 C 620 130, 630 110, 625 90" stroke="#527758" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="625" cy="84" r="7" fill="#e8a87c"/>
+
+          <!-- цветы и звёзды -->
+          <g fill="#f1d5df">
+            <circle cx="280" cy="190" r="8"/><circle cx="270" cy="200" r="6"/><circle cx="290" cy="200" r="6"/>
+            <circle cx="280" cy="210" r="6"/><circle cx="280" cy="200" r="3" fill="#527758"/>
+          </g>
+          <g fill="#527758">
+            <path d="M460 50 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/>
+            <path d="M700 60 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+          </g>
+          <path d="M440 150 C 436 140, 424 142, 426 152 C 428 160, 440 168, 440 168 C 440 168, 452 160, 454 152 C 456 142, 444 140, 440 150Z" fill="#527758"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="container">
+      <h2 class="section-title">С чем работаю</h2>
+      <div class="grid-services">
+        <div class="svc-card svc-green">
+          <h3>Чувство вины<br>и стыда</h3>
+          <div class="svc-art">
+            <!-- вытянутая фигура с цветком -->
+            <svg viewBox="0 0 180 160" fill="none">
+              <path d="M60 150 C 58 110, 68 75, 85 55 L 115 55 C 132 75, 142 110, 140 150Z" fill="#f1d5df"/>
+              <g stroke="#527758" stroke-width="2">
+                <path d="M68 145 C 70 110, 78 80, 88 62"/>
+                <path d="M82 145 C 84 110, 90 80, 98 62"/>
+                <path d="M96 145 C 98 110, 104 80, 110 62"/>
+                <path d="M110 145 C 112 110, 118 80, 122 62"/>
+                <path d="M124 145 C 126 110, 130 80, 134 62"/>
+              </g>
+              <circle cx="100" cy="44" r="16" fill="#fbf9f2" stroke="#527758" stroke-width="3"/>
+              <circle cx="100" cy="40" r="7" fill="#527758"/>
+              <path d="M80 68 C 88 76, 112 76, 120 68" stroke="#527758" stroke-width="3" stroke-linecap="round"/>
+              <path d="M150 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#527758"/>
+            </svg>
+          </div>
+          <p>Когда вина становится постоянным фоном и мешает жить.</p>
+          <a href="#chat" class="svc-btn" onclick="openChat(); return false;">Подробнее</a>
+        </div>
+
+        <div class="svc-card svc-pink">
+          <h3>«Почему меня<br>не любят?»</h3>
+          <div class="svc-art">
+            <!-- две фигуры рядом, одна с цветами -->
+            <svg viewBox="0 0 180 160" fill="none">
+              <path d="M20 150 C 18 115, 28 88, 45 68 L 75 68 C 92 88, 102 115, 100 150Z" fill="#527758"/>
+              <g stroke="#fbf9f2" stroke-width="2">
+                <path d="M28 145 C 30 115, 38 92, 48 75"/>
+                <path d="M42 145 C 44 115, 50 92, 58 75"/>
+                <path d="M56 145 C 58 115, 64 92, 70 75"/>
+                <path d="M70 145 C 72 115, 78 92, 84 75"/>
+              </g>
+              <circle cx="60" cy="58" r="15" fill="#f1d5df"/>
+              <circle cx="60" cy="54" r="6" fill="#527758"/>
+
+              <path d="M100 150 C 98 120, 108 95, 125 78 L 150 78 C 167 95, 177 120, 175 150Z" fill="#f1d5df"/>
+              <g fill="#527758" opacity="0.7">
+                <circle cx="128" cy="108" r="4"/><circle cx="145" cy="118" r="3"/><circle cx="135" cy="128" r="4"/>
+                <circle cx="152" cy="102" r="3"/><circle cx="122" cy="122" r="3"/>
+              </g>
+              <circle cx="138" cy="68" r="15" fill="#fbf9f2" stroke="#527758" stroke-width="3"/>
+              <circle cx="138" cy="64" r="6" fill="#527758"/>
+              <path d="M90 40 C 86 30, 74 32, 76 42 C 78 50, 90 58, 90 58 C 90 58, 102 50, 104 42 C 106 32, 94 30, 90 40Z" fill="#527758"/>
+            </svg>
+          </div>
+          <p>Отношения, привязанность и повторяющиеся сценарии.</p>
+          <a href="#chat" class="svc-btn" onclick="openChat(); return false;">Подробнее</a>
+        </div>
+
+        <div class="svc-card svc-green">
+          <h3>Самооценка<br>и опоры</h3>
+          <div class="svc-art">
+            <!-- высокая фигура с растением -->
+            <svg viewBox="0 0 180 160" fill="none">
+              <path d="M65 150 C 63 105, 73 68, 90 48 L 120 48 C 137 68, 147 105, 145 150Z" fill="#f1d5df"/>
+              <g stroke="#527758" stroke-width="2">
+                <path d="M73 145 C 75 105, 83 75, 93 55"/>
+                <path d="M87 145 C 89 105, 95 75, 103 55"/>
+                <path d="M101 145 C 103 105, 109 75, 115 55"/>
+                <path d="M115 145 C 117 105, 123 75, 127 55"/>
+                <path d="M129 145 C 131 105, 135 75, 139 55"/>
+              </g>
+              <circle cx="105" cy="38" r="16" fill="#fbf9f2" stroke="#527758" stroke-width="3"/>
+              <circle cx="105" cy="34" r="7" fill="#527758"/>
+              <path d="M85 62 C 93 70, 117 70, 125 62" stroke="#527758" stroke-width="3" stroke-linecap="round"/>
+              <path d="M30 120 C 28 100, 38 88, 42 78" stroke="#527758" stroke-width="3" stroke-linecap="round"/>
+              <path d="M42 105 C 54 96, 58 88, 60 80" stroke="#527758" stroke-width="3" stroke-linecap="round"/>
+              <path d="M155 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#f1d5df"/>
+            </svg>
+          </div>
+          <p>Как формируется самооценка и как она влияет на выбор.</p>
+          <a href="#chat" class="svc-btn" onclick="openChat(); return false;">Подробнее</a>
+        </div>
+      </div>
+      <p class="note-center">Онлайн-консультирование для взрослых 18–30 лет. Без осуждения и обещаний «вылечить».</p>
+    </div>
+  </section>
+
+  <section class="mission-wrap" id="about">
+    <div class="mission-blob"></div>
+    <div class="container">
+      <div class="mission-grid">
+        <div>
+          <h2 class="mission-title">Мой подход</h2>
+          <p class="mission-text">
+            Помогаю людям 18–30 лет разбираться с чувством вины, самооценкой и отношениями. Работаю бережно и без осуждения. Считаю, что каждый человек заслуживает пространства, где его услышат.
+          </p>
+        </div>
+        <div class="mission-illustration">
+          <!-- две вытянутые фигуры, одна обнимает другую -->
+          <svg viewBox="0 0 320 280" fill="none">
+            <path d="M40 260 C 38 200, 50 150, 75 120 L 115 120 C 140 150, 152 200, 150 260Z" fill="#f1d5df"/>
+            <g stroke="#527758" stroke-width="2">
+              <path d="M50 255 C 52 200, 62 155, 80 128"/>
+              <path d="M68 255 C 70 200, 78 155, 92 128"/>
+              <path d="M86 255 C 88 200, 94 155, 104 128"/>
+              <path d="M104 255 C 106 200, 112 155, 120 128"/>
+              <path d="M122 255 C 124 200, 130 155, 136 128"/>
+            </g>
+            <circle cx="95" cy="108" r="20" fill="#fbf9f2" stroke="#527758" stroke-width="3"/>
+            <circle cx="95" cy="104" r="8" fill="#527758"/>
+
+            <path d="M170 260 C 168 195, 180 140, 205 108 L 245 108 C 270 140, 282 195, 280 260Z" fill="#527758"/>
+            <g stroke="#fbf9f2" stroke-width="2">
+              <path d="M180 255 C 182 195, 192 145, 210 116"/>
+              <path d="M198 255 C 200 195, 208 145, 222 116"/>
+              <path d="M216 255 C 218 195, 226 145, 236 116"/>
+              <path d="M234 255 C 236 195, 244 145, 250 116"/>
+              <path d="M252 255 C 254 195, 260 145, 264 116"/>
+            </g>
+            <circle cx="225" cy="96" r="20" fill="#f1d5df"/>
+            <circle cx="225" cy="92" r="8" fill="#527758"/>
+
+            <!-- рука-объятие -->
+            <path d="M150 160 C 170 150, 190 150, 210 160" stroke="#527758" stroke-width="5" stroke-linecap="round"/>
+            <path d="M210 160 C 220 165, 230 165, 240 160" stroke="#527758" stroke-width="5" stroke-linecap="round"/>
+
+            <path d="M160 40 C 154 26, 138 28, 140 42 C 142 50, 160 60, 160 60 C 160 60, 178 50, 180 42 C 182 28, 166 26, 160 40Z" fill="#527758"/>
+            <path d="M290 150 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#527758"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title center">Почему сюда?</h2>
+      <div class="why-grid">
+        <div class="why-card why-green">
+          <div class="why-art">
+            <svg viewBox="0 0 110 110" fill="none">
+              <path d="M35 100 C 33 75, 43 55, 60 42 L 80 42 C 97 55, 107 75, 105 100Z" fill="#f1d5df"/>
+              <g stroke="#527758" stroke-width="2">
+                <path d="M42 96 C 44 75, 52 58, 63 48"/>
+                <path d="M55 96 C 57 75, 63 58, 72 48"/>
+                <path d="M68 96 C 70 75, 76 58, 81 48"/>
+                <path d="M81 96 C 83 75, 88 58, 92 48"/>
+              </g>
+              <circle cx="70" cy="34" r="14" fill="#fbf9f2" stroke="#527758" stroke-width="3"/>
+              <circle cx="70" cy="30" r="6" fill="#527758"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Бережно и без осуждения</h3>
+            <p>Можно говорить как есть. </p>
+          </div>
+        </div>
+
+        <div class="why-card why-pink">
+          <div class="why-art">
+            <svg viewBox="0 0 110 110" fill="none">
+              <path d="M20 100 C 18 75, 28 55, 45 42 L 65 42 C 82 55, 92 75, 90 100Z" fill="#527758"/>
+              <g stroke="#fbf9f2" stroke-width="2">
+                <path d="M27 96 C 29 75, 37 58, 48 48"/>
+                <path d="M40 96 C 42 75, 48 58, 57 48"/>
+                <path d="M53 96 C 55 75, 61 58, 66 48"/>
+                <path d="M66 96 C 68 75, 73 58, 77 48"/>
+              </g>
+              <circle cx="55" cy="34" r="14" fill="#f1d5df"/>
+              <circle cx="55" cy="30" r="6" fill="#527758"/>
+              <path d="M75 50 C 85 40, 95 35, 100 30" stroke="#527758" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="102" cy="26" r="5" fill="#e8a87c"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Анонимно на старте</h3>
+            <p>Имя и телефон не нужны, пока вы не решите перейти к видеовстрече.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="container">
+      <h2 class="section-title">Как это работает</h2>
+      <div class="steps">
+        <div class="step-card"><div class="step-num">1</div><h3>Пишете в чат</h3><p>Анонимно рассказываете, что беспокоит.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>Отвечаю</h3><p>Задаю вопросы, чтобы понять запрос.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>Первая встреча</h3><p>Онлайн-видеозвонок, 50 минут.</p></div>
+        <div class="step-card"><div class="step-num">4</div><h3>Дальше по желанию</h3><p>Регулярные консультации, если формат подходит.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="container">
+      <h2 class="section-title">Стоимость</h2>
+      <div class="prices-grid">
+        <div class="price-box"><h3>Первая встреча</h3><div class="price-val">[цена] ₽</div><p>50 минут · онлайн-видеозвонок · знакомство и разбор запроса</p></div>
+        <div class="price-box pink-border"><h3>Консультация</h3><div class="price-val">[цена] ₽</div><p>50 минут · онлайн-видеозвонок · регулярная работа</p></div>
+      </div>
+      <p class="note-center" style="margin-top:22px;">Оплата по ссылке СБП или QR-коду. Чек самозанятого после оплаты.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Частые вопросы</h2>
+      <details><summary>Это анонимно?</summary><p>На этапе чата — да. Вы не обязаны называть имя, телефон или email. Для видеозвонка понадобится только ссылка на встречу.</p></details>
+      <details><summary>Чем это отличается от разговора с другом?</summary><p>Профессиональная позиция, границы, супервизия. Я не даю советов «как жить», а помогаю разобраться в вашем запросе.</p></details>
+      <details><summary>Вы ставите диагноз?</summary><p>Нет. Я не врач и не ставлю диагнозы. Если по ходу работы увижу, что нужна консультация психиатра, скажу об этом и дам контакт.</p></details>
+      <details><summary>Что если мне не подойдёт?</summary><p>Первая встреча — знакомство. Вы можете не продолжать, и это нормально.</p></details>
+    </div>
+  </section>
+
+  <section class="crisis" id="crisis">
+    <div class="container">
+      <h2 class="section-title" style="font-size:clamp(28px,5vw,46px);">Если сейчас очень тяжело</h2>
+      <div class="crisis-box">
+        <p style="margin:0; font-weight:700;">Я не работаю с кризисными состояниями. Если есть риск причинить себе вред, пожалуйста, обратитесь по контактам — они работают круглосуточно:</p>
+        <ul>
+          <li>Единый телефон доверия: 8-800-2000-122</li>
+          <li>Экстренная психологическая помощь МЧС: 8-495-989-50-50</li>
+          <li>Онлайн-чат: <a href="https://psi911.ru" target="_blank" rel="noopener">psi911.ru</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="legal">
+    <div class="container">
+      <h2 class="section-title" style="font-size:clamp(26px,4vw,40px);">Правовая информация</h2>
+      <div class="legal-links">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Пользовательское соглашение</a>
+        <a href="#">Согласие на обработку персональных данных</a>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin:0;">Психологическое консультирование не является медицинской услугой и не заменяет консультацию врача.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p style="margin:0 0 6px;">© 2026 Психологическое консультирование. Самозанятый [ФИО], ИНН [номер].</p>
+    <p style="margin:0;">Сделано бережно. Онлайн. 18+</p>
+  </div>
+</footer>
+
+<!-- CHAT WIDGET: теперь подключается к вашему backend -->
+<button class="chat-toggle" onclick="toggleChat()" aria-label="Открыть чат">💬</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">Анонимный чат</div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">Здравствуйте. Здесь можно анонимно рассказать, что вас беспокоит. Я психолог, отвечу и помогу понять, чем могу быть полезна.</div>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" type="text" placeholder="Напишите сообщение…" onkeydown="if(event.key==='Enter') sendMsg()">
+    <button onclick="sendMsg()">→</button>
+  </div>
+  <div class="chat-disclaimer">
+    Сообщения передаются в Telegram и MAX. Если сейчас очень тяжело — см. раздел «Кризисная помощь».
+  </div>
+</div>
+
+<script>
+  // ВАЖНО: укажите здесь адрес вашего backend (см. часть 2)
+  const BACKEND_URL = "https://elechkagirl/NePsych.ru/api/chat";
+
+  // Уникальный ID посетителя (анонимный, хранится в sessionStorage)
+  let sessionId = sessionStorage.getItem("chat_session_id");
+  if (!sessionId) {
+    sessionId = "sess_" + Math.random().toString(36).slice(2, 10) + Date.now();
+    sessionStorage.setItem("chat_session_id", sessionId);
+  }
+
+  function toggleChat() {
+    document.getElementById('chatPanel').classList.toggle('open');
+  }
+  function openChat() {
+    document.getElementById('chatPanel').classList.add('open');
+  }
+
+  function addMsg(text, who) {
+    const body = document.getElementById('chatBody');
+    const div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.textContent = text;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  async function sendMsg() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    addMsg(text, 'user');
+    input.value = '';
+
+    try {
+      const res = await fetch(BACKEND_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sessionId, text: text })
+      });
+      const data = await res.json();
+      if (data.reply) addMsg(data.reply, 'bot');
+    } catch (e) {
+      addMsg('Сейчас не удалось отправить сообщение. Попробуйте ещё раз или напишите позже.', 'bot');
+    }
+  }
+
+  // Опрос новых ответов (если вы отвечаете из Telegram/MAX)
+  async function pollReplies() {
+    try {
+      const res = await fetch(BACKEND_URL + "/poll?session_id=" + encodeURIComponent(sessionId));
+      const data = await res.json();
+      if (data.messages && data.messages.length) {
+        data.messages.forEach(m => addMsg(m, 'bot'));
+      }
+    } catch (e) { /* тихо игнорируем */ }
+  }
+  setInterval(pollReplies, 3000);
+</script>
+
+</body>
+</html>
